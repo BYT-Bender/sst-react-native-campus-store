@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -9,12 +8,14 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 
 import { CategoryCard } from "@/components/CategoryCard";
 import { categories } from "@/data/categories";
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
@@ -81,10 +82,10 @@ export default function HomeScreen() {
                   key={category.id}
                   category={category}
                   onPress={() =>
-                    Alert.alert(
-                      category.name,
-                      "Category details are coming soon.",
-                    )
+                    router.push({
+                      pathname: "/category/[id]",
+                      params: { id: category.id },
+                    })
                   }
                 />
               ))}

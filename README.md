@@ -1,4 +1,4 @@
-# CampusStore - Assignments 1-2
+# CampusStore - Assignments 1-3
 
 ## Overview
 
@@ -18,3 +18,10 @@ The home screen adds a controlled search field with a clear action and a search 
 
 <img src="assets/screenshots/a2-home.jpeg" alt="CampusStore home screen with interactive category cards" width="300" />
 <img src="assets/screenshots/a2-alert.jpeg" alt="CampusStore Stationery category alert" width="300" />
+
+## A3 Category Navigation
+
+Home and Explore are available as tabs. Selecting a category opens a detail screen for that category, with its name and a message indicating that products are coming next. Invalid category IDs display a category-not-found message.
+
+<img src="assets/screenshots/a3-category-detail.jpeg" alt="A3 Stationery category detail screen" width="300" />
+<img src="assets/screenshots/a3-category-not-found.jpeg" alt="A3 category not found screen" width="300" />
