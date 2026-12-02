@@ -1,98 +1,176 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <View style={styles.header}>
+          <View style={styles.headerRow}>
+            <View style={styles.brandMark}>
+              <Text style={styles.brandMarkText}>C</Text>
+            </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+            <View style={styles.brandDetails}>
+              <Text style={styles.appName}>CampusStore</Text>
+              <Text style={styles.tagline}>Ready for your next class</Text>
+            </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+            <View style={styles.campusBadge}>
+              <Text style={styles.campusLabel}>CAMPUS</Text>
+              <Text style={styles.campusName}>SST Campus</Text>
+            </View>
+          </View>
+        </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <View style={styles.content}>
+          <View style={styles.searchBox}>
+            <Text style={styles.searchIcon}>⌕</Text>
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search notebooks, snacks or more"
+              placeholderTextColor="#8490A3"
+            />
+          </View>
+
+          <View style={styles.categorySection}>
+            <Text style={styles.sectionLabel}>FIND YOUR EVERYDAY ESSENTIALS</Text>
+            <Text style={styles.sectionTitle}>Shop by Category</Text>
+            <Text style={styles.sectionDescription}>
+              Browse study supplies, quick snacks, and the little things that make
+              campus days easier.
+            </Text>
+            <View style={styles.sectionAccent} />
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    backgroundColor: '#090C12',
   },
-  heroSection: {
+  scrollContent: {
+    flexGrow: 1,
+  },
+  header: {
+    paddingHorizontal: 20,
+    paddingTop: 20,
+    paddingBottom: 24,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  brandMark: {
+    width: 46,
+    height: 46,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: 11,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: '#315B91',
+    backgroundColor: '#172B46',
+  },
+  brandMarkText: {
+    color: '#73A9FF',
+    fontSize: 22,
+    fontWeight: '700',
+  },
+  brandDetails: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    flexShrink: 1,
   },
-  title: {
-    textAlign: 'center',
+  appName: {
+    color: '#F5F7FB',
+    fontSize: 18,
+    fontWeight: '700',
   },
-  code: {
-    textTransform: 'uppercase',
+  tagline: {
+    marginTop: 4,
+    color: '#A9B2C1',
+    fontSize: 12,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  campusBadge: {
+    alignItems: 'flex-start',
+    marginLeft: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    borderWidth: 1,
+    borderColor: '#293447',
+    borderRadius: 12,
+    backgroundColor: '#141A24',
+  },
+  campusLabel: {
+    color: '#73A9FF',
+    fontSize: 8,
+    fontWeight: '700',
+    letterSpacing: 1,
+  },
+  campusName: {
+    marginTop: 3,
+    color: '#E8ECF3',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  content: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 36,
+  },
+  searchBox: {
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    borderWidth: 1,
+    borderColor: '#293447',
+    borderRadius: 15,
+    backgroundColor: '#141A24',
+  },
+  searchIcon: {
+    marginRight: 10,
+    color: '#73A9FF',
+    fontSize: 25,
+  },
+  searchInput: {
+    flex: 1,
+    minHeight: 54,
+    color: '#F5F7FB',
+    fontSize: 14,
+  },
+  categorySection: {
+    marginTop: 38,
+  },
+  sectionLabel: {
+    color: '#73A9FF',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+  },
+  sectionTitle: {
+    marginTop: 8,
+    color: '#F5F7FB',
+    fontSize: 26,
+    fontWeight: '700',
+  },
+  sectionDescription: {
+    maxWidth: 360,
+    marginTop: 9,
+    color: '#A9B2C1',
+    fontSize: 15,
+    lineHeight: 23,
+  },
+  sectionAccent: {
+    width: 42,
+    height: 4,
+    marginTop: 20,
+    borderRadius: 2,
+    backgroundColor: '#3C87F7',
   },
 });

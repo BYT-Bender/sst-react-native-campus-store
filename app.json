@@ -6,7 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "campusstore",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#090C12",
+    "primaryColor": "#3C87F7",
     "ios": {
       "icon": "./assets/expo.icon"
     },
@@ -28,7 +30,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#090C12",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
