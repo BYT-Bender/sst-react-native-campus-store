@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { ProductCard } from '@/components/ProductCard';
 import { categories } from '@/data/categories';
@@ -15,26 +15,41 @@ export default function CategoryScreen() {
     <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
       {category ? (
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.eyebrow}>CAMPUSSTORE CATEGORY</Text>
-          <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.description}>
-            Explore {categoryProducts.length} campus essentials in this category.
-          </Text>
-          <View style={styles.productGrid}>
-            {categoryProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAdd={(selectedProduct) =>
-                  Alert.alert(selectedProduct.name, 'The cart is coming soon.')
-                }
-              />
-            ))}
-          </View>
-        </ScrollView>
+        <FlatList
+          style={styles.list}
+          contentContainerStyle={styles.listContent}
+          data={categoryProducts}
+          renderItem={({ item }) => (
+            <ProductCard
+              product={item}
+              onAdd={(selectedProduct) =>
+                Alert.alert(selectedProduct.name, 'The cart is coming soon.')
+              }
+            />
+          )}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={styles.productRow}
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <Text style={styles.eyebrow}>CAMPUSSTORE CATEGORY</Text>
+              <Text style={styles.title}>{category.name}</Text>
+              <Text style={styles.description}>
+                {categoryProducts.length} campus essentials in this category
+              </Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.emptyState}>
+              <Text style={styles.emptyTitle}>No products yet</Text>
+              <Text style={styles.description}>
+                There are no campus essentials in this category right now.
+              </Text>
+            </View>
+          }
+        />
       ) : (
-        <View style={styles.content}>
+        <View style={styles.invalidState}>
           <Text style={styles.title}>Category not found</Text>
           <Text style={styles.description}>
             This category is not available. Go back and choose another category.
@@ -50,10 +65,17 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#090C12',
   },
-  content: {
+  list: {
+    flex: 1,
+  },
+  listContent: {
+    flexGrow: 1,
     paddingHorizontal: 24,
     paddingTop: 24,
     paddingBottom: 24,
+  },
+  header: {
+    paddingBottom: 22,
   },
   eyebrow: {
     color: '#73A9FF',
@@ -73,10 +95,24 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 23,
   },
-  productGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  productRow: {
     justifyContent: 'space-between',
-    marginTop: 22,
+  },
+  emptyState: {
+    alignItems: 'center',
+    paddingTop: 38,
+    paddingHorizontal: 12,
+  },
+  emptyTitle: {
+    color: '#F5F7FB',
+    fontSize: 18,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  invalidState: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+    paddingBottom: 32,
   },
 });

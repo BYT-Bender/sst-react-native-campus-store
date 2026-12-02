@@ -1,4 +1,4 @@
-# CampusStore - Assignments 1-4
+# CampusStore - Assignments 1-5
 
 ## Overview
 
@@ -35,3 +35,9 @@ The category detail screen displays products associated with the selected catego
 <img src="assets/screenshots/a4-study-gear.jpeg" alt="A4 Study Gear product list" width="300" />
 <img src="assets/screenshots/a4-water-bottles.jpeg" alt="A4 Water Bottles product list" width="300" />
 <img src="assets/screenshots/a4-stationery-add-alert.jpeg" alt="A4 Stationery screen with the A5 Grid Notebook cart alert" width="300" />
+
+## A5 Product Catalog
+
+Category products are displayed in a two-column `FlatList`. The list shows the selected category and product count, and each product card uses its product ID as a stable key. Categories with no products display an empty-catalog message, while invalid category IDs display a category-not-found message.
+
+<img src="assets/screenshots/a5-product-catalog.jpeg" alt="A5 category product catalog displayed in a two-column list" width="300" />
