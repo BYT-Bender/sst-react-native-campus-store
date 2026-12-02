@@ -1,22 +1,38 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { ProductCard } from '@/components/ProductCard';
 import { categories } from '@/data/categories';
+import { products } from '@/data/products';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const category = categories.find((item) => item.id === id);
+  const categoryProducts = products.filter((product) => product.categoryId === id);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
       {category ? (
-        <View style={styles.content}>
+        <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.eyebrow}>CAMPUSSTORE CATEGORY</Text>
           <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.description}>Products coming next.</Text>
-        </View>
+          <Text style={styles.description}>
+            Explore {categoryProducts.length} campus essentials in this category.
+          </Text>
+          <View style={styles.productGrid}>
+            {categoryProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAdd={(selectedProduct) =>
+                  Alert.alert(selectedProduct.name, 'The cart is coming soon.')
+                }
+              />
+            ))}
+          </View>
+        </ScrollView>
       ) : (
         <View style={styles.content}>
           <Text style={styles.title}>Category not found</Text>
@@ -35,10 +51,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#090C12',
   },
   content: {
-    flex: 1,
-    justifyContent: 'center',
     paddingHorizontal: 24,
-    paddingBottom: 32,
+    paddingTop: 24,
+    paddingBottom: 24,
   },
   eyebrow: {
     color: '#73A9FF',
@@ -57,5 +72,11 @@ const styles = StyleSheet.create({
     color: '#A9B2C1',
     fontSize: 15,
     lineHeight: 23,
+  },
+  productGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginTop: 22,
   },
 });

@@ -1,4 +1,4 @@
-# CampusStore - Assignments 1-3
+# CampusStore - Assignments 1-4
 
 ## Overview
 
@@ -25,3 +25,13 @@ Home and Explore are available as tabs. Selecting a category opens a detail scre
 
 <img src="assets/screenshots/a3-category-detail.jpeg" alt="A3 Stationery category detail screen" width="300" />
 <img src="assets/screenshots/a3-category-not-found.jpeg" alt="A3 category not found screen" width="300" />
+
+## A4 Category Products
+
+The category detail screen displays products associated with the selected category. Product cards show each item’s image, name, quantity, and price. Selecting ADD displays an alert for that product.
+
+<img src="assets/screenshots/a4-stationery.jpeg" alt="A4 Stationery product list" width="300" />
+<img src="assets/screenshots/a4-snack-break.jpeg" alt="A4 Snack Break product list" width="300" />
+<img src="assets/screenshots/a4-study-gear.jpeg" alt="A4 Study Gear product list" width="300" />
+<img src="assets/screenshots/a4-water-bottles.jpeg" alt="A4 Water Bottles product list" width="300" />
+<img src="assets/screenshots/a4-stationery-add-alert.jpeg" alt="A4 Stationery screen with the A5 Grid Notebook cart alert" width="300" />
